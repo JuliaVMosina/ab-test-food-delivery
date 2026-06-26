@@ -136,6 +136,16 @@ ax.set_ylabel("Session → order conversion"); ax.set_ylim(0, max(pA, pB)*1.25)
 ax.set_title("Primary metric: conversion (95% CI)")
 fig.tight_layout(); fig.savefig(ASSETS / "conversion.png"); plt.close(fig)
 
+# AOV distribution by group (guardrail / secondary)
+fig, ax = plt.subplots(figsize=(5.2, 3.2))
+ax.hist(av_A.clip(upper=80), bins=40, color=A_COL, alpha=0.6, label="A (control)")
+ax.hist(av_B.clip(upper=80), bins=40, color=B_COL, alpha=0.6, label="B (variant)")
+ax.axvline(av_A.mean(), color="#475569", ls="--", lw=1.5, label=f"means: €{av_A.mean():.1f} / €{av_B.mean():.1f}")
+ax.axvline(av_B.mean(), color=B_COL, ls="--", lw=1.5)
+ax.set_title("Order value distribution — guardrail (AOV not down)")
+ax.set_xlabel("Order value (EUR)"); ax.set_ylabel("Orders"); ax.legend(fontsize=8)
+fig.tight_layout(); fig.savefig(ASSETS / "aov.png"); plt.close(fig)
+
 # segment forest plot
 fig, ax = plt.subplots(figsize=(5.2, 3.0))
 labels = ["Overall"] + [r[0] for r in seg_rows]
